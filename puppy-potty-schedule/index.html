@@ -22,7 +22,7 @@
   </header>
   <main class="page">
     <h1>Puppy potty training schedule</h1>
-    <p class="lead">Set your puppy’s age and your day. The schedule updates as you go.</p>
+    <p class="lead">How often to go outside, from your puppy’s age and your day.</p>
     <div class="controls">
       <div><label for="weeks">Age</label><select id="weeks" data-keep></select></div>
       <div><label for="wake">Wake up</label><input id="wake" type="time" value="07:00" data-keep></div>
@@ -40,7 +40,7 @@
       <p class="credit">Made with the free schedule at dog-days-app.com</p>
     </section>
     <h2>How it’s worked out</h2>
-    <p>The American Kennel Club’s guide is your puppy’s <a href="https://www.akc.org/expert-advice/training/potty-training-your-puppy-timeline-and-tips/">age in months plus one</a>, in hours, as the longest a puppy should wait. We use that overnight, up to eight hours, and plan shorter waits while your puppy is awake. Trips also follow waking up and every meal.</p>
+    <p>The American Kennel Club’s guide is your puppy’s <a href="https://www.akc.org/expert-advice/training/puppy-potty-training-timeline/">age in months plus one</a>, in hours, as the longest a puppy should wait. We use that overnight, up to eight hours, and plan shorter waits while your puppy is awake. Trips also follow waking up and every meal.</p>
     <p>Add a trip after naps, play and big drinks of water. If accidents keep happening, go out more often. Small breeds usually need to go sooner.</p>
     <h2>When there’s an accident</h2>
     <p>Clean it with an enzyme cleaner so the smell doesn’t bring your puppy back, and shorten the next wait. Skip the scolding, which mostly teaches puppies to go where you can’t see.</p>
@@ -53,7 +53,7 @@
     <h2>More free sheets</h2>
     <ul class="more">
       <li><a href="/dog-sitter-instructions/"><strong>Dog sitter instructions</strong>Fill it in, print it, leave it on the counter.</a></li>
-      <li><a href="/dog-medication-chart/"><strong>Dog medication chart</strong>One month, one box to tick for every day.</a></li>
+      <li><a href="/dog-medication-chart/"><strong>Dog medication chart</strong>One month, with a box for every day.</a></li>
     </ul>
   </main>
   <footer class="page">
@@ -81,14 +81,14 @@
           hours(Potty.hoursAsleep(weeks)) + " overnight.";
         $("plan").replaceChildren.apply($("plan"), Potty.schedule(weeks, wake, bed).map(function (step) {
           var row = document.createElement("tr");
-          var time = document.createElement("th"), what = document.createElement("td"), tick = document.createElement("td");
+          var time = document.createElement("th"), what = document.createElement("td"), check = document.createElement("td");
           time.scope = "row";
           time.textContent = Potty.clock(step.at);
           what.textContent = step.what;
           var box = document.createElement("span");
           box.className = "box";
-          tick.append(box);
-          row.append(time, what, tick);
+          check.append(box);
+          row.append(time, what, check);
           return row;
         }));
       }
