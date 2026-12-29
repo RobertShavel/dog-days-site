@@ -44,10 +44,11 @@ h3 { margin: 24px 0 4px; font-size: 19px; }
 .times td:last-child { width: 30px; padding-right: 0; }
 .box { display: inline-block; width: 19px; height: 19px; border: 1.5px solid var(--ink); border-radius: 4px; }
 .scroll { overflow-x: auto; }
-.chart { width: 100%; border-collapse: collapse; font-size: 12px; }
+.chart { width: 100%; min-width: 740px; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
 .chart th, .chart td { border: 1px solid #9fb0ae; text-align: center; }
-.chart thead th { padding: 4px 0; min-width: 18px; }
-.chart tbody th { min-width: 176px; padding: 4px 8px; text-align: left; }
+.chart thead th { padding: 4px 0; }
+.chart thead th:first-child { width: 176px; }
+.chart tbody th { padding: 4px 8px; text-align: left; }
 .chart tbody th input { padding: 3px 0; font-size: 14px; border-bottom-color: transparent; }
 .chart td { height: 46px; }
 .app { margin: 48px 0; padding: 28px; background: var(--ink); color: #fff; border-radius: 22px; }
@@ -70,9 +71,8 @@ footer a { color: var(--ink); }
   .page { width: 100%; }
   .sheet { margin: 0; padding: 0; box-shadow: none; background: #fff; }
   .scroll { overflow: visible; }
-  .chart { font-size: 8pt; }
-  .chart thead th { min-width: 0; }
-  .chart tbody th { min-width: 42mm; }
+  .chart { min-width: 0; font-size: 8pt; }
+  .chart thead th:first-child { width: 60mm; }
   ::placeholder { color: transparent; }
   .times tr, .sheet label { break-inside: avoid; }
   .times th, .times td { padding-block: 5px; }
