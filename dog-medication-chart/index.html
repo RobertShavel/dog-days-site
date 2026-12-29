@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dog Medication Chart: Free Printable Monthly Tracker</title>
+  <meta name="description" content="A free printable dog medication chart. Add each medicine, dose and time, pick a month, and tick off every day so nobody gives a dose twice.">
+  <link rel="canonical" href="https://dog-days-app.com/dog-medication-chart/">
+  <link rel="icon" href="/assets/rufus-logo.png">
+  <meta property="og:title" content="Dog Medication Chart: Free Printable Monthly Tracker">
+  <meta property="og:description" content="A free printable dog medication chart. Add each medicine, dose and time, pick a month, and tick off every day so nobody gives a dose twice.">
+  <meta property="og:url" content="https://dog-days-app.com/dog-medication-chart/">
+  <meta property="og:image" content="https://dog-days-app.com/assets/rufus-logo.png">
+  <meta name="apple-itunes-app" content="app-id=6758313165">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dog medication chart", "description": "A free printable dog medication chart. Add each medicine, dose and time, pick a month, and tick off every day so nobody gives a dose twice.", "url": "https://dog-days-app.com/dog-medication-chart/", "isPartOf": {"@type": "WebSite", "name": "Dog Days", "url": "https://dog-days-app.com/"}}</script>
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="/"><img src="/assets/rufus-logo.png" alt="" width="384" height="336">Dog Days</a>
+    <a class="button" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165">Get the app</a>
+  </header>
+  <main class="page">
+    <h1>Dog medication chart</h1>
+    <p class="lead">One line for each medicine and time. Whoever gives it adds their initials, so nobody gives it twice.</p>
+    <div class="controls">
+      <div><label for="dog">Dog’s name</label><input id="dog" type="text" maxlength="30" autocomplete="off" data-keep></div>
+      <div><label for="month">Month</label><select id="month"></select></div>
+    </div>
+    <div class="actions">
+      <button class="button" type="button" data-print>Print or save as PDF</button>
+      <button class="button quiet" type="button" data-clear>Clear</button>
+      <span class="note">What you type stays on this device.</span>
+    </div>
+    <section class="sheet wide-print">
+      <h2 id="title">Medication chart</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Chart, scrolls sideways">
+      <table class="chart">
+        <thead><tr id="days"><th scope="col">Medicine</th></tr></thead>
+        <tbody id="meds">
+          <tr><th scope="row"><input id="med1" type="text" data-keep aria-label="Medicine 1, dose and time" placeholder="Medicine, dose, time" autocomplete="off"></th></tr>
+          <tr><th scope="row"><input id="med2" type="text" data-keep aria-label="Medicine 2, dose and time" placeholder="" autocomplete="off"></th></tr>
+          <tr><th scope="row"><input id="med3" type="text" data-keep aria-label="Medicine 3, dose and time" placeholder="" autocomplete="off"></th></tr>
+          <tr><th scope="row"><input id="med4" type="text" data-keep aria-label="Medicine 4, dose and time" placeholder="" autocomplete="off"></th></tr>
+          <tr><th scope="row"><input id="med5" type="text" data-keep aria-label="Medicine 5, dose and time" placeholder="" autocomplete="off"></th></tr>
+          <tr><th scope="row"><input id="med6" type="text" data-keep aria-label="Medicine 6, dose and time" placeholder="" autocomplete="off"></th></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="pair">
+        <div><label for="vet">Vet</label><input id="vet" type="text" data-keep placeholder="Name and phone" autocomplete="off"></div>
+        <div><label for="notes">Notes</label><input id="notes" type="text" data-keep placeholder="With food, refill date, side effects to watch for" autocomplete="off"></div>
+      </div>
+      <p class="credit">Made with the free chart at dog-days-app.com</p>
+    </section>
+    <h2>Making it work with more than one person</h2>
+    <p>Keep the chart where the medicine is, not where you usually are. Tick it after your dog swallows the pill, not when you take it out.</p>
+    <p>For a medicine given twice a day, use two lines, one for each time.</p>
+    <h2>Missed a dose, or gave two?</h2>
+    <p>Call your vet before doing anything else, because the right answer depends on the medicine. For a possible overdose in the US, the <a href="https://www.aspca.org/pet-care/aspca-poison-control">ASPCA Animal Poison Control Center</a> is open all day, every day. They may charge a fee.</p>
+    <section class="app">
+      <h2>A chart that tells you when it’s time</h2>
+      <p>Dog Days reminds you when a dose is due, shows who already gave it, and keeps track of refills. It’s free to track one dog.</p>
+      <a class="button" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165">Get Dog Days for iPhone</a>
+    </section>
+    <h2>More free sheets</h2>
+    <ul class="more">
+      <li><a href="/dog-sitter-instructions/"><strong>Dog sitter instructions</strong>Fill it in, print it, leave it on the counter.</a></li>
+      <li><a href="/puppy-potty-schedule/"><strong>Puppy potty schedule</strong>A day of trips outside, planned from your puppy’s age.</a></li>
+    </ul>
+  </main>
+  <footer class="page">
+    <a href="/">Dog Days</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:support@dog-days-app.com">Support</a>
+  </footer>
+  <script src="/assets/keep.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var now = new Date();
+      for (var i = 0; i < 6; i++) {
+        var first = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        $("month").add(new Option(first.toLocaleDateString("en-US", {month: "long", year: "numeric"}), first.getFullYear() + "-" + (first.getMonth() + 1)));
+      }
+      // Late in the month, people are getting ready for the next one.
+      if (now.getDate() > 24) $("month").selectedIndex = 1;
+
+      function draw() {
+        var parts = $("month").value.split("-").map(Number);
+        var count = new Date(parts[0], parts[1], 0).getDate();
+        var name = $("dog").value.trim();
+        $("title").textContent = (name ? name + "’s medicine, " : "Medicine, ") + $("month").selectedOptions[0].text;
+        while ($("days").cells.length > 1) $("days").deleteCell(-1);
+        for (var d = 1; d <= count; d++) {
+          var head = document.createElement("th");
+          head.scope = "col";
+          head.textContent = d;
+          $("days").append(head);
+        }
+        Array.from($("meds").rows).forEach(function (row) {
+          while (row.cells.length > 1) row.deleteCell(-1);
+          for (var d = 1; d <= count; d++) row.insertCell();
+        });
+      }
+      Sheet.restore();
+      document.addEventListener("input", draw);
+      document.addEventListener("sheet-cleared", draw);
+      draw();
+    })();
+  </script>
+</body>
+</html>
