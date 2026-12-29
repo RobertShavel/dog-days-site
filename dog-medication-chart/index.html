@@ -25,12 +25,12 @@
     <p class="lead">One line for each medicine and time. Whoever gives it adds their initials, so nobody gives it twice.</p>
     <div class="controls">
       <div><label for="dog">Dog’s name</label><input id="dog" type="text" maxlength="30" autocomplete="off" data-keep></div>
-      <div><label for="month">Month</label><select id="month"></select></div>
+      <div><label for="month">Month</label><select id="month" data-keep></select></div>
     </div>
     <div class="actions">
       <button class="button" type="button" data-print>Print or save as PDF</button>
       <button class="button quiet" type="button" data-clear>Clear</button>
-      <span class="note">What you type stays on this device.</span>
+      <span class="note" data-saved role="status"></span>
     </div>
     <section class="sheet wide-print">
       <h2 id="title">Medication chart</h2>
@@ -38,29 +38,31 @@
       <table class="chart">
         <thead><tr id="days"><th scope="col">Medicine</th></tr></thead>
         <tbody id="meds">
-          <tr><th scope="row"><input id="med1" type="text" data-keep aria-label="Medicine 1, dose and time" placeholder="Medicine, dose, time" autocomplete="off"></th></tr>
-          <tr><th scope="row"><input id="med2" type="text" data-keep aria-label="Medicine 2, dose and time" placeholder="" autocomplete="off"></th></tr>
-          <tr><th scope="row"><input id="med3" type="text" data-keep aria-label="Medicine 3, dose and time" placeholder="" autocomplete="off"></th></tr>
-          <tr><th scope="row"><input id="med4" type="text" data-keep aria-label="Medicine 4, dose and time" placeholder="" autocomplete="off"></th></tr>
-          <tr><th scope="row"><input id="med5" type="text" data-keep aria-label="Medicine 5, dose and time" placeholder="" autocomplete="off"></th></tr>
-          <tr><th scope="row"><input id="med6" type="text" data-keep aria-label="Medicine 6, dose and time" placeholder="" autocomplete="off"></th></tr>
+          <tr><th scope="row"><textarea id="med1" rows="2" data-keep aria-label="Medicine 1, dose and time" placeholder="Medicine, dose, time" autocomplete="off"></textarea></th></tr>
+          <tr><th scope="row"><textarea id="med2" rows="2" data-keep aria-label="Medicine 2, dose and time" placeholder="" autocomplete="off"></textarea></th></tr>
+          <tr><th scope="row"><textarea id="med3" rows="2" data-keep aria-label="Medicine 3, dose and time" placeholder="" autocomplete="off"></textarea></th></tr>
+          <tr><th scope="row"><textarea id="med4" rows="2" data-keep aria-label="Medicine 4, dose and time" placeholder="" autocomplete="off"></textarea></th></tr>
+          <tr><th scope="row"><textarea id="med5" rows="2" data-keep aria-label="Medicine 5, dose and time" placeholder="" autocomplete="off"></textarea></th></tr>
+          <tr><th scope="row"><textarea id="med6" rows="2" data-keep aria-label="Medicine 6, dose and time" placeholder="" autocomplete="off"></textarea></th></tr>
         </tbody>
       </table>
       </div>
       <div class="pair">
-        <div><label for="vet">Vet</label><input id="vet" type="text" data-keep placeholder="Name and phone" autocomplete="off"></div>
-        <div><label for="notes">Notes</label><input id="notes" type="text" data-keep placeholder="With food, refill date, side effects to watch for" autocomplete="off"></div>
+        <div><label for="vet">Vet</label><textarea id="vet" rows="1" data-keep placeholder="Name and phone" autocomplete="off"></textarea></div>
+        <div><label for="notes">Notes</label><textarea id="notes" rows="1" data-keep placeholder="With food, refill date, side effects to watch for" autocomplete="off"></textarea></div>
       </div>
+      <p class="poison"><strong>Possible overdose?</strong> Call your vet, or ASPCA Poison Control at <a href="tel:+18884264435">888-426-4435</a>, day or night in the US. They may charge a fee.</p>
       <p class="credit">Made with the free chart at dog-days-app.com</p>
     </section>
-    <h2>Making it work with more than one person</h2>
-    <p>Keep the chart where the medicine is, not where you usually are. Initial it after your dog swallows the pill, not when you take it out.</p>
+    <h2>When more than one person gives the medicine</h2>
+    <p>Keep the chart next to the medicine. Initial the box after your dog swallows the dose, not when you take it out.</p>
     <p>For a medicine given twice a day, use two lines, one for each time.</p>
     <h2>Missed a dose, or gave two?</h2>
-    <p>Call your vet before doing anything else, because the right answer depends on the medicine. For a possible overdose in the US, the <a href="https://www.aspca.org/pet-care/aspca-poison-control">ASPCA Animal Poison Control Center</a> is open all day, every day. They may charge a fee.</p>
+    <p>Call your vet before you give more. What to do next depends on the medicine.</p>
+    <p class="emergency"><strong>For a possible overdose, don’t wait for symptoms.</strong> Call your vet or <a href="https://www.aspca.org/pet-care/aspca-poison-control">ASPCA Poison Control</a> at <a href="tel:+18884264435">888-426-4435</a>. If your dog collapses, has a seizure or struggles to breathe, go to an emergency vet now.</p>
     <section class="app">
       <h2>A chart that tells you when it’s time</h2>
-      <p>Dog Days reminds you when a dose is due, shows who already gave it, and keeps track of refills. It’s free to track one dog.</p>
+      <p>Dog Days reminds you when a dose is due and keeps track of refills. It’s free for one dog. With a Pack subscription, everyone can see who already gave it.</p>
       <a class="button" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165">Get Dog Days for iPhone</a>
     </section>
     <h2>More free sheets</h2>

@@ -14,6 +14,24 @@
     return Math.min(8, Math.floor(weeks / 4.345) + 1);
   }
 
+  /** How often puppies usually eat: four times a day until 12 weeks, three until 6 months, then two (Merck Veterinary Manual). */
+  function mealNames(weeks) {
+    if (weeks < 12) return ["Breakfast", "Lunch", "Afternoon meal", "Dinner"];
+    return weeks < 26 ? ["Breakfast", "Lunch", "Dinner"] : ["Breakfast", "Dinner"];
+  }
+
+  /** What to fix before there can be a schedule, or "". Meals and trips need a day of a normal length. */
+  function problem(wake, bed) {
+    if (wake === null && bed === null) return "Enter a wake-up time and a bedtime.";
+    if (wake === null) return "Enter a wake-up time.";
+    if (bed === null) return "Enter a bedtime.";
+    if (wake === bed) return "Wake-up time and bedtime can’t be the same.";
+    var hours = ((bed - wake + DAY) % DAY) / 60;
+    if (hours < 10) return "Choose a bedtime at least 10 hours after wake-up.";
+    if (hours > 19) return "Choose a bedtime no more than 19 hours after wake-up.";
+    return "";
+  }
+
   function round5(minutes) { return Math.round(minutes / 5) * 5; }
 
   /** Evenly spaced trips between two times, so no wait is longer than the limit. */
@@ -26,10 +44,10 @@
 
   function schedule(weeks, wake, bed) {
     if (bed <= wake) bed += DAY;
-    var long = bed - wake >= 10 * 60;
-    var meals = [{at: wake + 30, name: "Breakfast"}];
-    if (weeks < 26 && long) meals.push({at: round5(wake + (bed - 180 - wake) / 2 + 15), name: "Lunch"});
-    if (long) meals.push({at: bed - 180, name: "Dinner"});
+    var names = mealNames(weeks), first = wake + 30, last = bed - 180;
+    var meals = names.map(function (name, i) {
+      return {at: round5(first + (last - first) * i / (names.length - 1)), name: name};
+    });
 
     var fixed = [{at: wake, what: "Wake up, then straight outside"}];
     meals.forEach(function (meal) { fixed.push({at: meal.at + 15, what: "Outside after " + meal.name.toLowerCase()}); });
@@ -58,6 +76,6 @@
     return match ? Number(match[1]) * 60 + Number(match[2]) : null;
   }
 
-  var api = {hoursAwake: hoursAwake, hoursAsleep: hoursAsleep, schedule: schedule, clock: clock, minutes: minutes};
+  var api = {hoursAwake: hoursAwake, hoursAsleep: hoursAsleep, mealNames: mealNames, problem: problem, schedule: schedule, clock: clock, minutes: minutes};
   if (typeof module === "object" && module.exports) module.exports = api; else root.Potty = api;
 })(typeof window === "undefined" ? this : window);

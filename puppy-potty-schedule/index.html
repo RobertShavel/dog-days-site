@@ -22,7 +22,7 @@
   </header>
   <main class="page">
     <h1>Puppy potty training schedule</h1>
-    <p class="lead">How often to go outside, from your puppy’s age and your day.</p>
+    <p class="lead">A day of meals and trips outside, based on your puppy’s age.</p>
     <div class="controls">
       <div><label for="weeks">Age</label><select id="weeks" data-keep></select></div>
       <div><label for="wake">Wake up</label><input id="wake" type="time" value="07:00" data-keep></div>
@@ -30,24 +30,36 @@
       <div><label for="name">Puppy’s name</label><input id="name" type="text" maxlength="30" placeholder="Optional" autocomplete="off" data-keep></div>
     </div>
     <div class="actions">
-      <button class="button" type="button" data-print>Print or save as PDF</button>
-      <span class="note">What you type stays on this device.</span>
+      <button class="button" type="button" data-print id="print">Print or save as PDF</button>
+      <button class="button quiet" type="button" data-clear>Clear</button>
+      <span class="note" data-saved role="status"></span>
     </div>
-    <section class="sheet" aria-live="polite">
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <section class="sheet" id="sheet" aria-label="Potty schedule">
       <h2 id="title">Potty schedule</h2>
-      <p id="limits"></p>
-      <table class="times"><tbody id="plan"></tbody></table>
+      <p id="limits" role="status"></p>
+      <table class="times"><thead class="unseen"><tr><th scope="col">Time</th><th scope="col">What to do</th><th scope="col">Done</th></tr></thead><tbody id="plan"></tbody></table>
       <p class="credit">Made with the free schedule at dog-days-app.com</p>
     </section>
-    <h2>How it’s worked out</h2>
-    <p>The American Kennel Club’s guide is your puppy’s <a href="https://www.akc.org/expert-advice/training/puppy-potty-training-timeline/">age in months plus one</a>, in hours, as the longest a puppy should wait. We use that overnight, up to eight hours, and plan shorter waits while your puppy is awake. Trips also follow waking up and every meal.</p>
-    <p>Add a trip after naps, play and big drinks of water. If accidents keep happening, go out more often. Small breeds usually need to go sooner.</p>
+    <h2>How long can a puppy wait?</h2>
+    <p>The American Kennel Club’s rough guide is <a href="https://www.akc.org/expert-advice/training/puppy-potty-training-timeline/">your puppy’s age in months plus one</a>, in hours. A 3-month-old can wait about 4 hours at most. This schedule uses that overnight, and never goes past 8 hours.</p>
+    <p>During the day, the waits are shorter. That’s our choice, because frequent trips mean fewer accidents. Small breeds often need to go sooner still.</p>
+    <p>Also take your puppy out right after:</p>
+    <ul>
+      <li>waking up from a nap</li>
+      <li>eating or drinking</li>
+      <li>playing</li>
+    </ul>
+    <h2>About the meals</h2>
+    <p>Most puppies eat <a href="https://www.merckvetmanual.com/multimedia/table/feeding-schedule-for-puppies">four times a day until 12 weeks, three until 6 months, then twice</a>. The times here are only a starting point. If your vet or breeder gave you a feeding plan, follow that.</p>
     <h2>When there’s an accident</h2>
-    <p>Clean it with an enzyme cleaner so the smell doesn’t bring your puppy back, and shorten the next wait. Skip the scolding, which mostly teaches puppies to go where you can’t see.</p>
-    <p>Call your vet if a puppy who was doing well starts having accidents, strains, or goes far more often than usual.</p>
+    <p>Clean it with an enzyme cleaner so the smell doesn’t bring your puppy back, and make the next wait shorter. Don’t scold. It mostly teaches puppies to go where you can’t see them.</p>
+    <h2>When to call the vet</h2>
+    <p class="emergency"><strong>Straining with little or no pee is an emergency.</strong> Go to a vet or emergency hospital right away, even at night. <a href="https://www.akc.org/expert-advice/health/urinary-retention/">A dog who can’t pee can die without quick treatment.</a></p>
+    <p>Call your vet the same day about blood in the pee, pain, or going much more often than usual. Call too if a house-trained puppy starts having accidents.</p>
     <section class="app">
       <h2>“Did anyone take the puppy out?”</h2>
-      <p>When everyone logs meals, walks and poops in Dog Days, whoever gets home next can see what already happened. It’s free to track one dog.</p>
+      <p>Log each trip in Dog Days and everyone in your Pack can see it. Sharing needs a Pack subscription. Tracking one dog on your own is free.</p>
       <a class="button" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165">Get Dog Days for iPhone</a>
     </section>
     <h2>More free sheets</h2>
@@ -67,18 +79,26 @@
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       for (var w = 8; w <= 24; w += 2) $("weeks").add(new Option(w + " weeks", w));
-      [[30, "7 months"], [35, "8 months"], [44, "10 months"], [52, "1 year"]].forEach(function (x) { $("weeks").add(new Option(x[1], x[0])); });
+      [[26, "6 months"], [30, "7 months"], [35, "8 months"], [44, "10 months"], [52, "1 year"]].forEach(function (x) { $("weeks").add(new Option(x[1], x[0])); });
       $("weeks").value = "10";
 
       function hours(n) { return n === 1 ? "hour" : n + " hours"; }
       function draw() {
         var weeks = Number($("weeks").value) || 10;
         var wake = Potty.minutes($("wake").value), bed = Potty.minutes($("bed").value);
-        if (wake === null || bed === null || wake === bed) return;
+        var problem = Potty.problem(wake, bed);
+        // An old schedule must never be left up to print.
+        $("sheet").hidden = Boolean(problem);
+        $("print").disabled = Boolean(problem);
+        $("problem").hidden = !problem;
+        if ($("problem").textContent !== problem) $("problem").textContent = problem;
+        if (problem) return $("plan").replaceChildren();
         var name = $("name").value.trim();
         $("title").textContent = name ? name + "’s potty schedule" : "Potty schedule";
-        $("limits").textContent = "At least every " + hours(Potty.hoursAwake(weeks)) + " while awake, and every " +
-          hours(Potty.hoursAsleep(weeks)) + " overnight.";
+        var limits = "Go out at least every " + hours(Potty.hoursAwake(weeks)) + " during the day and every " +
+          hours(Potty.hoursAsleep(weeks)) + " overnight. Also go after naps, play and big drinks.";
+        // Screen readers say this again only when it changes.
+        if ($("limits").textContent !== limits) $("limits").textContent = limits;
         $("plan").replaceChildren.apply($("plan"), Potty.schedule(weeks, wake, bed).map(function (step) {
           var row = document.createElement("tr");
           var time = document.createElement("th"), what = document.createElement("td"), check = document.createElement("td");
@@ -87,14 +107,17 @@
           what.textContent = step.what;
           var box = document.createElement("span");
           box.className = "box";
+          box.setAttribute("aria-hidden", "true");
           check.append(box);
           row.append(time, what, check);
           return row;
         }));
+        // Very young puppies need so many trips that the rows have to be closer to fit one page.
+        document.querySelector(".times").classList.toggle("busy", $("plan").rows.length > 22);
       }
       Sheet.restore();
-      if (!$("weeks").value) $("weeks").value = "10";
       document.addEventListener("input", draw);
+      document.addEventListener("sheet-cleared", draw);
       draw();
     })();
   </script>
