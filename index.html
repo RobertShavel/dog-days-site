@@ -15,199 +15,87 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Dog Days: Dog & Puppy Tracker", "operatingSystem": "iOS 17.0 or later", "applicationCategory": "LifestyleApplication", "description": "Track meals, meds, poops, walks and photos with everyone who looks after your dog. One shared place for partners, family and sitters, on iPhone and Apple Watch.", "url": "https://dog-days-app.com/", "installUrl": "https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
   <style>
-    :root{
-      --accent: #2BC2BF;
-      --onAccent: #ffffff;
-      --accent20: rgba(43,194,191,0.20);
-      --bg: #ffffff;
-      --text: #0b0b0f;
-      --surface: #f2f2f7;
-      --stroke: rgba(60,60,67,0.29);
+    *{ box-sizing: border-box; }
+    html{ background: #d9f0ee; }
+    body{
+      margin: 0;
+      padding: 0 24px;
+      background: linear-gradient(180deg, #8fdedb 0, #c4eae7 620px, #d9f0ee 1100px);
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #0b0b0f;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
     }
-
-    @media (prefers-color-scheme: dark){
-      :root{
-        --bg: #000000;
-        --text: #ffffff;
-        --surface: #1c1c1e;
-        --stroke: rgba(84,84,88,0.65);
-      }
-    }
-
-    *{ box-sizing:border-box; }
-
-body{
-  margin:0;
-  min-height:100vh;
-  background-color: #d9f0ee;
-  background:
-    radial-gradient(1000px 700px at 15% 10%, rgba(43,194,191,0.55), transparent 65%),
-    radial-gradient(800px 600px at 85% 20%, rgba(43,194,191,0.35), transparent 60%),
-    linear-gradient(135deg, rgba(43,194,191,0.35), #d9f0ee);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding: clamp(32px, 8vh, 64px) 28px;
-  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #0b0b0f;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-
-
-    .wrap{
-      width: min(680px, 100%);
-      text-align:center;
-    }
-
-.rufus-logo{
-  display: block;
-  width: clamp(92px, 16vw, 132px);
-  height: auto;
-  margin: 0 auto 22px;
-  filter: drop-shadow(0 12px 22px rgba(11, 11, 15, 0.14));
-}
-
-h1{
-  margin: 0 0 8px;
-  font-size: clamp(56px, 9vw, 92px);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #0b0b0f;
-}
-
-.tagline{
-  margin: 0 0 10px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: clamp(23px, 3vw, 30px);
-  font-weight: 650;
-  letter-spacing: 0;
-  color: #0b0b0f;
-}
-
-.slogan{
-  margin: 0 0 36px;
-  font-size: clamp(15px, 2vw, 18px);
-  font-weight: 550;
-  opacity: 0.72;
-  color: #0b0b0f;
-}
-
-
-    .store-badge{
-      display:inline-block;
-      height: 56px;
-    }
-    .store-badge img{
-      height: 100%;
-      width: auto;
-      display: block;
-    }
-
-    .links{
-      margin-top: 32px;
-      display:flex;
-      justify-content:center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      opacity: 0.9;
-    }
-.links a{
-  color: #0b0b0f;
-  text-decoration:none;
-  border-bottom: 1px solid transparent;
-}
-
-    .links a:hover{
-      border-bottom-color: rgba(255,255,255,0.5);
-      opacity: 1;
-    }
-
-/* Below the first screen. */
-html{ background: #fff; }
-body{ flex-direction: column; justify-content: flex-start; padding-top: 0; }
-.wrap{ min-height: 100vh; display:flex; flex-direction:column; justify-content:center; padding: 32px 0; }
-.store-badge{ align-self:center; }
-.to-sheets{ align-self:center; margin-top: 22px; padding: 10px 6px; color: #0b0b0f; font-weight: 650; text-underline-offset: 4px; }
-.below{ width: min(860px, 100%); padding-bottom: 40px; font-size: 18px; line-height: 1.55; }
-.below h2{ margin: 0 0 14px; font-size: clamp(28px, 4.5vw, 38px); line-height: 1.12; text-wrap: balance; }
-.below section{ margin-bottom: 72px; }
-.below p{ max-width: 62ch; margin: 0 0 14px; }
-.asks{ margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(11,11,15,0.18); }
-.asks li{ display:grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid rgba(11,11,15,0.18); }
-.asks strong{ font-size: 20px; line-height: 1.3; }
-.sheets{ display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
-.sheets a{ display:block; height: 100%; padding: 20px; background: #fffdf8; border-radius: 6px; color: #0b0b0f; text-decoration: none; box-shadow: 0 10px 26px rgba(12,60,58,0.12); }
-.sheets strong{ display:block; color: #0c6664; font-size: 19px; }
-.sheets a:hover strong{ text-decoration: underline; }
-a:focus-visible{ outline: 3px solid #0b0b0f; outline-offset: 3px; }
-@media (max-width: 620px){ .asks li{ grid-template-columns: 1fr; } }
+    main, footer{ width: min(860px, 100%); margin: 0 auto; }
+    header{ padding: clamp(48px, 9vh, 88px) 0 clamp(48px, 8vh, 72px); }
+    .rufus-logo{ display: block; width: clamp(96px, 16vw, 128px); height: auto; margin: 0 auto 16px; }
+    h1{ margin: 0; font-size: clamp(52px, 9vw, 84px); font-weight: 800; line-height: 1.05; }
+    .tagline{ margin: 10px 0 0; font-size: clamp(22px, 3vw, 28px); font-weight: 650; }
+    .slogan{ margin: 4px 0 28px; opacity: 0.72; }
+    .store-badge{ display: inline-block; height: 56px; }
+    .store-badge img{ display: block; height: 100%; width: auto; }
+    section{ margin-bottom: clamp(56px, 9vh, 80px); }
+    h2{ margin: 0 auto 10px; max-width: 24ch; font-size: clamp(27px, 4.4vw, 36px); line-height: 1.15; text-wrap: balance; }
+    section > p{ margin: 0 auto; max-width: 54ch; text-wrap: pretty; }
+    .cards{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; text-align: left; }
+    .cards.three{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards li > *{ display: block; height: 100%; padding: 22px; background: #fff; border-radius: 20px; }
+    .cards strong{ display: block; margin-bottom: 4px; font-size: 20px; line-height: 1.3; }
+    .cards a{ color: inherit; text-decoration: none; }
+    .cards a strong{ color: #0c6664; }
+    .cards a:hover strong{ text-decoration: underline; }
+    footer{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; padding: 20px 0 40px; border-top: 1px solid rgba(11,11,15,0.14); font-size: 15px; }
+    footer a{ padding: 10px 2px; color: inherit; text-decoration: none; }
+    footer a:hover{ text-decoration: underline; }
+    a:focus-visible{ outline: 3px solid #0b0b0f; outline-offset: 3px; border-radius: 6px; }
+    @media (max-width: 700px){ .cards, .cards.three{ grid-template-columns: 1fr; } }
   </style>
 </head>
 
 <body>
-  <main class="wrap">
-    <img
-      class="rufus-logo"
-      src="assets/rufus-logo.png"
-      alt="Rufus, the Dog Days logo"
-      width="384"
-      height="336"
-      decoding="async"
-    />
-    <h1>Dog Days</h1>
-    <div class="tagline">Track with your Pack.</div>
-    <div class="slogan">Stop the sh💩t talk.</div>
+  <main>
+    <header>
+      <img class="rufus-logo" src="assets/rufus-logo.png" alt="Rufus, the Dog Days logo" width="384" height="336" decoding="async" />
+      <h1>Dog Days</h1>
+      <div class="tagline">Track with your Pack.</div>
+      <div class="slogan">Stop the sh💩t talk.</div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165" target="_blank" rel="noopener noreferrer"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" /></a>
+    </header>
 
-<a
-  class="store-badge"
-  href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <img
-    src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-    alt="Download on the App Store"
-  />
-</a>
-
-
-    <a class="to-sheets" href="#sheets">Free dog care sheets to print</a>
-
-    <div class="links">
-      <a href="terms/">Terms</a>
-      <a href="privacy/">Privacy</a>
-      <a href="https://www.instagram.com/dogdaysapp/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="mailto:support@dog-days-app.com?subject=Dog%20Days%20Support%20Request">Support</a>
-    </div>
-  </main>
-
-  <div class="below">
     <section>
       <h2>Dog care was not meant to live in text messages</h2>
-      <p>Meals get buried. Meds depend on memory. Dog Days keeps it in one shared place, so you can know what happened without asking.</p>
-      <ul class="asks">
-        <li><strong>“Did you feed the dog?”</strong><span>Everyone in your Pack sees meals, treats, poops and walks as they’re logged, and who logged them.</span></li>
-        <li><strong>“Did he get his pill?”</strong><span>Medications, supplements and preventatives, with reminders and refills.</span></li>
-        <li><strong>“What does the sitter need to know?”</strong><span>One Care Guide for feeding, meds, potty routine and your vet. Invite a sitter just for the trip.</span></li>
-        <li><strong>“Is this normal for her?”</strong><span>Compare weeks in Trends and see the logs behind each insight.</span></li>
+      <p>Keep it all in one shared place, so everyone knows what happened without asking.</p>
+      <ul class="cards">
+        <li><div><strong>“Did you feed the dog?”</strong>See meals, treats, poops and walks as they’re logged, and who logged them.</div></li>
+        <li><div><strong>“Did he get his pill?”</strong>Get reminders for each dose, and for refills before you run out.</div></li>
+        <li><div><strong>“What does the sitter need to know?”</strong>Write one Care Guide, then invite your sitter just for the trip.</div></li>
+        <li><div><strong>“Is this normal for her?”</strong>Compare weeks in Trends and see the logs behind each insight.</div></li>
       </ul>
     </section>
+
     <section>
       <h2>One person unlocks the Pack. Everyone else joins free.</h2>
-      <p>Tracking one dog on your own is free. A Pack subscription lets you share care and add more dogs. Log from iPhone or iPad, or from Apple Watch when your iPhone is nearby.</p>
+      <p>Tracking one dog on your own is free. Subscribe to share care and add more dogs.</p>
     </section>
+
     <section id="sheets">
       <h2>Free sheets to print</h2>
       <p>No app and no sign-up needed.</p>
-      <ul class="sheets">
+      <ul class="cards three">
         <li><a href="/dog-sitter-instructions/"><strong>Dog sitter instructions</strong>Fill it in, print it, leave it on the counter.</a></li>
         <li><a href="/puppy-potty-schedule/"><strong>Puppy potty schedule</strong>Enter your puppy’s age for a free daily schedule.</a></li>
-        <li><a href="/dog-medication-chart/"><strong>Dog medication chart</strong>One month, with a box for every day.</a></li>
+        <li><a href="/dog-medication-chart/"><strong>Dog medication chart</strong>Print a month and check off each dose.</a></li>
       </ul>
     </section>
-  </div>
+  </main>
+
+  <footer>
+    <a href="terms/">Terms</a>
+    <a href="privacy/">Privacy</a>
+    <a href="https://www.instagram.com/dogdaysapp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="mailto:support@dog-days-app.com?subject=Dog%20Days%20Support%20Request">Support</a>
+  </footer>
 </body>
 </html>
