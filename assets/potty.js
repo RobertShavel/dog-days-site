@@ -1,7 +1,7 @@
-/* Works out a puppy's day from their age. Times are minutes after midnight and may pass 24 hours. */
+/* A puppy's day by age, from 7 AM to 10 PM. Times are minutes after midnight and may pass 24 hours. */
 (function (root) {
   "use strict";
-  var DAY = 24 * 60;
+  var DAY = 24 * 60, WAKE = 7 * 60, BED = 22 * 60;
 
   /** Hours between trips while awake. Kept under the longest a puppy can usually wait. */
   function hoursAwake(weeks) {
@@ -20,18 +20,6 @@
     return weeks < 26 ? ["Breakfast", "Lunch", "Dinner"] : ["Breakfast", "Dinner"];
   }
 
-  /** What to fix before there can be a schedule, or "". Meals and trips need a day of a normal length. */
-  function problem(wake, bed) {
-    if (wake === null && bed === null) return "Enter a wake-up time and a bedtime.";
-    if (wake === null) return "Enter a wake-up time.";
-    if (bed === null) return "Enter a bedtime.";
-    if (wake === bed) return "Wake-up time and bedtime can’t be the same.";
-    var hours = ((bed - wake + DAY) % DAY) / 60;
-    if (hours < 10) return "Choose a bedtime at least 10 hours after wake-up.";
-    if (hours > 19) return "Choose a bedtime no more than 19 hours after wake-up.";
-    return "";
-  }
-
   function round5(minutes) { return Math.round(minutes / 5) * 5; }
 
   /** Evenly spaced trips between two times, so no wait is longer than the limit. */
@@ -42,9 +30,8 @@
     return times;
   }
 
-  function schedule(weeks, wake, bed) {
-    if (bed <= wake) bed += DAY;
-    var names = mealNames(weeks), first = wake + 30, last = bed - 180;
+  function schedule(weeks) {
+    var wake = WAKE, bed = BED, names = mealNames(weeks), first = wake + 30, last = bed - 180;
     var meals = names.map(function (name, i) {
       return {at: round5(first + (last - first) * i / (names.length - 1)), name: name};
     });
@@ -71,11 +58,6 @@
     return (hour % 12 || 12) + ":" + String(m % 60).padStart(2, "0") + (hour < 12 ? " AM" : " PM");
   }
 
-  function minutes(text) {
-    var match = /^(\d{1,2}):(\d{2})/.exec(text || "");
-    return match ? Number(match[1]) * 60 + Number(match[2]) : null;
-  }
-
-  var api = {hoursAwake: hoursAwake, hoursAsleep: hoursAsleep, mealNames: mealNames, problem: problem, schedule: schedule, clock: clock, minutes: minutes};
+  var api = {hoursAwake: hoursAwake, hoursAsleep: hoursAsleep, mealNames: mealNames, schedule: schedule, clock: clock};
   if (typeof module === "object" && module.exports) module.exports = api; else root.Potty = api;
 })(typeof window === "undefined" ? this : window);

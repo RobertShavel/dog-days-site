@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puppy Potty Training Schedule by Age: Free Printable</title>
-  <meta name="description" content="Enter your puppy’s age, wake-up time and bedtime to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.">
+  <meta name="description" content="Choose your puppy’s age to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.">
   <link rel="canonical" href="https://dog-days-app.com/puppy-potty-schedule/">
   <link rel="icon" href="/assets/rufus-logo.png">
   <meta property="og:title" content="Puppy Potty Training Schedule by Age: Free Printable">
-  <meta property="og:description" content="Enter your puppy’s age, wake-up time and bedtime to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.">
+  <meta property="og:description" content="Choose your puppy’s age to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.">
   <meta property="og:url" content="https://dog-days-app.com/puppy-potty-schedule/">
   <meta property="og:image" content="https://dog-days-app.com/assets/rufus-logo.png">
   <meta name="apple-itunes-app" content="app-id=6758313165">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Puppy potty schedule", "description": "Enter your puppy’s age, wake-up time and bedtime to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.", "url": "https://dog-days-app.com/puppy-potty-schedule/", "isPartOf": {"@type": "WebSite", "name": "Dog Days", "url": "https://dog-days-app.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Puppy potty schedule", "description": "Choose your puppy’s age to get a full day of potty breaks and meals. Print it for the fridge. Free, no sign-up.", "url": "https://dog-days-app.com/puppy-potty-schedule/", "isPartOf": {"@type": "WebSite", "name": "Dog Days", "url": "https://dog-days-app.com/"}}</script>
 </head>
 <body>
   <header class="top">
@@ -25,17 +25,14 @@
     <p class="lead">A day of meals and trips outside, based on your puppy’s age.</p>
     <div class="controls">
       <div><label for="weeks">Age</label><select id="weeks" data-keep></select></div>
-      <div><label for="wake">Wake up</label><input id="wake" type="time" value="07:00" data-keep></div>
-      <div><label for="bed">Bedtime</label><input id="bed" type="time" value="22:00" data-keep></div>
       <div><label for="name">Puppy’s name</label><input id="name" type="text" maxlength="30" placeholder="Optional" autocomplete="off" data-keep></div>
     </div>
     <div class="actions">
-      <button class="button" type="button" data-print id="print">Print or save as PDF</button>
+      <button class="button" type="button" data-print>Print or save as PDF</button>
       <button class="button quiet" type="button" data-clear>Clear</button>
       <span class="note" data-saved role="status"></span>
     </div>
-    <p class="problem" id="problem" role="alert" hidden></p>
-    <section class="sheet" id="sheet" aria-label="Potty schedule">
+    <section class="sheet" aria-label="Potty schedule">
       <h2 id="title">Potty schedule</h2>
       <p id="limits" role="status"></p>
       <table class="times"><thead class="unseen"><tr><th scope="col">Time</th><th scope="col">What to do</th><th scope="col">Done</th></tr></thead><tbody id="plan"></tbody></table>
@@ -50,13 +47,11 @@
       <li>eating or drinking</li>
       <li>playing</li>
     </ul>
-    <h2>About the meals</h2>
-    <p>Most puppies eat <a href="https://www.merckvetmanual.com/multimedia/table/feeding-schedule-for-puppies">four times a day until 12 weeks, three until 6 months, then twice</a>. The times here are only a starting point. If your vet or breeder gave you a feeding plan, follow that.</p>
+    <h2>Make it fit your day</h2>
+    <p>The times run from 7 AM to 10 PM. If your day starts earlier or later, move everything by the same amount.</p>
+    <p>Meals are listed because puppies often need to go soon after eating. Keep your own mealtimes and take your puppy out after each one.</p>
     <h2>When there’s an accident</h2>
     <p>Clean it with an enzyme cleaner so the smell doesn’t bring your puppy back, and make the next wait shorter. Don’t scold. It mostly teaches puppies to go where you can’t see them.</p>
-    <h2>When to call the vet</h2>
-    <p class="emergency"><strong>Straining with little or no pee is an emergency.</strong> Go to a vet or emergency hospital right away, even at night. <a href="https://www.akc.org/expert-advice/health/urinary-retention/">A dog who can’t pee can die without quick treatment.</a></p>
-    <p>Call your vet the same day about blood in the pee, pain, or going much more often than usual. Call too if a house-trained puppy starts having accidents.</p>
     <section class="app">
       <h2>“Did anyone take the puppy out?”</h2>
       <p>Log poops and walks in Dog Days and everyone in your Pack can see them. Sharing needs a Pack subscription. Tracking one dog on your own is free.</p>
@@ -85,21 +80,13 @@
       function hours(n) { return n === 1 ? "hour" : n + " hours"; }
       function draw() {
         var weeks = Number($("weeks").value) || 10;
-        var wake = Potty.minutes($("wake").value), bed = Potty.minutes($("bed").value);
-        var problem = Potty.problem(wake, bed);
-        // An old schedule must never be left up to print.
-        $("sheet").hidden = Boolean(problem);
-        $("print").disabled = Boolean(problem);
-        $("problem").hidden = !problem;
-        if ($("problem").textContent !== problem) $("problem").textContent = problem;
-        if (problem) return $("plan").replaceChildren();
         var name = $("name").value.trim();
         $("title").textContent = name ? name + "’s potty schedule" : "Potty schedule";
         var limits = "Go out at least every " + hours(Potty.hoursAwake(weeks)) + " during the day and every " +
           hours(Potty.hoursAsleep(weeks)) + " overnight. Also go after naps, play and big drinks.";
         // Screen readers say this again only when it changes.
         if ($("limits").textContent !== limits) $("limits").textContent = limits;
-        $("plan").replaceChildren.apply($("plan"), Potty.schedule(weeks, wake, bed).map(function (step) {
+        $("plan").replaceChildren.apply($("plan"), Potty.schedule(weeks).map(function (step) {
           var row = document.createElement("tr");
           var time = document.createElement("th"), what = document.createElement("td"), check = document.createElement("td");
           time.scope = "row";

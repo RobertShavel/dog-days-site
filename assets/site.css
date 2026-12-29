@@ -20,7 +20,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .home img { width: 44px; height: auto; }
 .button { display: inline-block; padding: 12px 20px; border: 0; border-radius: 14px; background: var(--deep); color: #fff; font: 700 17px/1.3 var(--round); text-decoration: none; cursor: pointer; }
 .button.quiet { background: transparent; color: var(--deep); box-shadow: inset 0 0 0 2px var(--deep); }
-h1 { margin: 28px 0 10px; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { margin: 28px 0 10px; font-weight: 800; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
 h2 { margin: 44px 0 10px; font-size: 26px; line-height: 1.2; }
 h3 { margin: 24px 0 4px; font-size: 19px; }
 .lead { max-width: 62ch; margin: 0 0 22px; color: var(--soft); font-size: 19px; }
@@ -37,9 +37,6 @@ h3 { margin: 24px 0 4px; font-size: 19px; }
 ::placeholder { color: #5d6a70; opacity: 1; }
 .printed { display: none; }
 [hidden] { display: none !important; }
-.button:disabled { opacity: 0.45; cursor: default; }
-.problem { margin: 20px 0; padding: 16px 18px; border-left: 5px solid #a3341f; background: var(--paper); font-weight: 700; }
-.emergency { padding: 18px 20px; border-left: 5px solid #a3341f; background: var(--paper); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 24px; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 24px; margin: 20px 0; }
 .controls label { font-weight: 700; font-size: 15px; }
@@ -82,7 +79,7 @@ footer a { color: var(--ink); }
   .wide-print { page: wide; }
   @page wide { size: landscape; margin: 9mm; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  .top, .page > :not(.sheet):not(.problem), footer { display: none !important; }
+  .top, .page > :not(.sheet), footer { display: none !important; }
   .page { width: 100%; }
   .sheet { margin: 0; padding: 0; box-shadow: none; background: #fff; }
   .sheet h2 { margin-bottom: 6px; font-size: 20pt; }
@@ -98,7 +95,6 @@ footer a { color: var(--ink); }
   .chart tr { break-inside: avoid; }
   .chart .printed { min-height: 0; border: 0; font-size: 10pt; font-weight: 600; }
   .credit { margin-top: 12px; color: #333; font-size: 9pt; }
-  .sheet .poison { font-size: 10pt; }
   .times tr { break-inside: avoid; }
   .times th, .times td { padding-block: 4px; border-bottom-color: #777; }
   .times.busy { font-size: 10pt; line-height: 1.25; }
