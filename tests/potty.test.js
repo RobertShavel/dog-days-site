@@ -63,3 +63,10 @@ test("writes and reads times", () => {
   assert.equal(potty.minutes("07:30"), 450);
   assert.equal(potty.minutes(""), null);
 });
+
+test("each age in the list uses that many months", () => {
+  const html = require("node:fs").readFileSync(require("node:path").join(__dirname, "../puppy-potty-schedule/index.html"), "utf8");
+  const ages = [...html.matchAll(/\[(\d+), "(\d+) months"\]/g)].map((x) => [Number(x[1]), Number(x[2])]);
+  assert.equal(ages.length, 4);
+  for (const [weeks, months] of ages) assert.equal(potty.hoursAsleep(weeks), Math.min(8, months + 1), `${months} months`);
+});

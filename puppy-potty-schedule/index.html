@@ -59,7 +59,7 @@
     <p>Call your vet the same day about blood in the pee, pain, or going much more often than usual. Call too if a house-trained puppy starts having accidents.</p>
     <section class="app">
       <h2>“Did anyone take the puppy out?”</h2>
-      <p>Log each trip in Dog Days and everyone in your Pack can see it. Sharing needs a Pack subscription. Tracking one dog on your own is free.</p>
+      <p>Log poops and walks in Dog Days and everyone in your Pack can see them. Sharing needs a Pack subscription. Tracking one dog on your own is free.</p>
       <a class="button" href="https://apps.apple.com/us/app/dog-days-dog-puppy-tracker/id6758313165">Get Dog Days for iPhone</a>
     </section>
     <h2>More free sheets</h2>
@@ -79,7 +79,7 @@
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       for (var w = 8; w <= 24; w += 2) $("weeks").add(new Option(w + " weeks", w));
-      [[26, "6 months"], [30, "7 months"], [35, "8 months"], [44, "10 months"], [52, "1 year"]].forEach(function (x) { $("weeks").add(new Option(x[1], x[0])); });
+      [[27, "6 months"], [31, "7 months"], [35, "8 months"], [44, "10 months"], [52, "1 year"]].forEach(function (x) { $("weeks").add(new Option(x[1], x[0])); });
       $("weeks").value = "10";
 
       function hours(n) { return n === 1 ? "hour" : n + " hours"; }
